@@ -2,8 +2,8 @@
 # system.prop for K10a40 (Lenovo Vibe C2)
 #
 
-# RIL
-rild.libpath=/vendor/lib64/mtk-ril.so
+# RIL (32-bit)
+rild.libpath=/vendor/lib/mtk-ril.so
 rild.libargs=-d /dev/ttyC0
 ro.telephony.sim.count=2
 persist.radio.default.sim=0
