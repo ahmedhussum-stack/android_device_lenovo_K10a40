@@ -5,7 +5,8 @@ BOARD_GLOBAL_CFLAGS += -DADD_LEGACY_ACQUIRE_BUFFER_SYMBOL
 BOARD_GLOBAL_CFLAGS += -DMTK_HARDWARE
 
 # LineageOS
-BOARD_HARDWARE_CLASS := device/lenovo/p1m/lineagehw/
+BOARD_HARDWARE_CLASS := device/lenovo/K10a40/lineagehw/
 
 # Graphics
 OVERRIDE_RS_DRIVER := libRSDriver_mtk.so
+```[cite: 11]
