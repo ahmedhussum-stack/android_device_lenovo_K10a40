@@ -17,11 +17,11 @@
 $(call inherit-product, device/lenovo/K10a40/device_K10a40.mk)
 
 # Inherit some common lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_mini_phone.mk)
 
 # Boot animation
-TARGET_SCREEN_WIDTH := 720
-TARGET_SCREEN_HEIGHT := 1280
+TARGET_SCREEN_WIDTH := 480
+TARGET_SCREEN_HEIGHT := 854
 TARGET_BOOTANIMATION_HALF_RES := true
 
 PRODUCT_GMS_CLIENTID_BASE := android-lenovo
@@ -35,3 +35,9 @@ PRODUCT_RELEASE_NAME := K10a40
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=K10a40
+
+$(call inherit-product, build/target/product/go_defaults.mk)
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.config.low_ram=true \
+    dalvik.vm.heapsize=256m
