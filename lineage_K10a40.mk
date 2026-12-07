@@ -13,8 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Inherit from p1m device full mk
-$(call inherit-product, device/lenovo/p1m/device_p1m.mk)
+# Inherit from K10a40 device full mk
+$(call inherit-product, device/lenovo/K10a40/device_K10a40.mk)
 
 # Inherit some common lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
@@ -26,12 +26,12 @@ TARGET_BOOTANIMATION_HALF_RES := true
 
 PRODUCT_GMS_CLIENTID_BASE := android-lenovo
 
-PRODUCT_DEVICE := p1m
-PRODUCT_NAME := lineage_p1m
+PRODUCT_DEVICE := K10a40
+PRODUCT_NAME := lineage_K10a40
 PRODUCT_BRAND := Lenovo
 PRODUCT_MANUFACTURER := Lenovo
-PRODUCT_MODEL := Lenovo P1M
-PRODUCT_RELEASE_NAME := p1m
+PRODUCT_MODEL := Lenovo K10a40
+PRODUCT_RELEASE_NAME := K10a40
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=p1m
+    PRODUCT_NAME=K10a40
