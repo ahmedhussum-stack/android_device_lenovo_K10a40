@@ -21,5 +21,5 @@
 # function: add_lunch_combo generic-eng
 
 for var in eng user userdebug; do
-  add_lunch_combo lineage_p1m-$var
+  add_lunch_combo lineage_K10a40-$var
 done
