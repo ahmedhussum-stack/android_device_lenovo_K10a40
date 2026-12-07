@@ -15,9 +15,9 @@
 #
 LOCAL_PATH := device/lenovo/K10a40
 
-# Screen density
+# Screen density (480x854 hdpi)
 PRODUCT_AAPT_CONFIG := normal
-PRODUCT_AAPT_PREF_CONFIG := xhdpi
+PRODUCT_AAPT_PREF_CONFIG := hdpi
 
 # Product common configurations
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
@@ -74,11 +74,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.first_api_level=23
 
-# Dalvik heap configurations
-$(call inherit-product-if-exists, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
-
-# Call hwui memory config
-$(call inherit-product-if-exists, frameworks/native/build/phone-xhdpi-2048-hwui-memory.mk)
+# Dalvik heap & HWUI configurations for 1GB RAM
+$(call inherit-product-if-exists, frameworks/native/build/phone-hdpi-1024-dalvik-heap.mk)
+$(call inherit-product-if-exists, frameworks/native/build/phone-hdpi-1024-hwui-memory.mk)
 
 # RIL
 PRODUCT_PACKAGES += \
@@ -97,7 +95,7 @@ PRODUCT_PACKAGES += \
     wpa_supplicant.conf
 
 # USB Hal
-PRODUCT_PACKGES += \
+PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.mtk
 
 DEVICE_PACKAGE_OVERLAYS := $(LOCAL_PATH)/overlay
