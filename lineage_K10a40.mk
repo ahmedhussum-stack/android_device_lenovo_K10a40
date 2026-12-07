@@ -17,7 +17,7 @@
 $(call inherit-product, device/lenovo/K10a40/device_K10a40.mk)
 
 # Inherit some common lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_mini_phone.mk)
+$(call inherit-product, vendor/lineage/config/common.mk)
 
 # Boot animation
 TARGET_SCREEN_WIDTH := 480
