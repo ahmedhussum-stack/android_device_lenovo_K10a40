@@ -19,8 +19,8 @@ LOCAL_PATH := device/lenovo/K10a40
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 
-# Product common configurations
-$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+# Product common configurations (32-bit ARM)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
