@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-LOCAL_PATH := device/lenovo/p1m
+LOCAL_PATH := device/lenovo/K10a40
 
 # Screen density
 PRODUCT_AAPT_CONFIG := normal
@@ -315,4 +315,4 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.force.gps.mode=gnss
 
 # Vendor
-$(call inherit-product, vendor/lenovo/p1m/p1m-vendor.mk)
+$(call inherit-product, vendor/lenovo/K10a40/K10a40-vendor.mk)
