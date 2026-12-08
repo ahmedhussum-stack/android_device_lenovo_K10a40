@@ -13,19 +13,28 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Inherit from K10a40 device full mk
-$(call inherit-product, device/lenovo/K10a40/device_K10a40.mk)
+# Inherit base Android product configuration.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_minimal.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
-# Inherit some common lineage stuff.
+# Inherit Android Go defaults if available in this tree.
+$(call inherit-product-if-exists, build/target/product/go_defaults_common.mk)
+$(call inherit-product-if-exists, build/target/product/go_defaults.mk)
+
+# Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common.mk)
 
-# Boot animation
+# Inherit device configuration.
+$(call inherit-product, device/lenovo/K10a40/device_K10a40.mk)
+
+# Boot animation & display scaling
 TARGET_SCREEN_WIDTH := 480
 TARGET_SCREEN_HEIGHT := 854
 TARGET_BOOTANIMATION_HALF_RES := true
 
 PRODUCT_GMS_CLIENTID_BASE := android-lenovo
 
+# Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := K10a40
 PRODUCT_NAME := lineage_K10a40
 PRODUCT_BRAND := Lenovo
@@ -36,8 +45,6 @@ PRODUCT_RELEASE_NAME := K10a40
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=K10a40
 
-$(call inherit-product, build/target/product/go_defaults.mk)
-
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.low_ram=true \
-    dalvik.vm.heapsize=256m
+    dalvik.vm.heapsize=128m
