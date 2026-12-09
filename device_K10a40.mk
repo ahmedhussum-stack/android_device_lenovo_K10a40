@@ -314,4 +314,3 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Vendor
 $(call inherit-product, vendor/lenovo/K10a40/K10a40-vendor.mk)
-```[cite: 3]
