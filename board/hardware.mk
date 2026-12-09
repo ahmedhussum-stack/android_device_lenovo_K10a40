@@ -9,4 +9,3 @@ BOARD_HARDWARE_CLASS := device/lenovo/K10a40/lineagehw/
 
 # Graphics
 OVERRIDE_RS_DRIVER := libRSDriver_mtk.so
-```[cite: 11]
