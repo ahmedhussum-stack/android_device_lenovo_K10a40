@@ -43,8 +43,8 @@ PRODUCT_MODEL := Lenovo K10a40
 PRODUCT_RELEASE_NAME := K10a40
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=K10a40
+	PRODUCT_NAME=K10a40
 
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.config.low_ram=true \
-    dalvik.vm.heapsize=128m
+	ro.config.low_ram=true \
+	dalvik.vm.heapsize=128m
