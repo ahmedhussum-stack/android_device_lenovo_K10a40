@@ -8,4 +8,3 @@ USE_MINIKIN := true
 MALLOC_SVELTE := true
 
 BACKLIGHT_PATH := /sys/class/leds/lcd-backlight/brightness
-```[cite: 15]
