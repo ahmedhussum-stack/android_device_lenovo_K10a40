@@ -15,7 +15,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    \$(LOCAL_DIR)/lineage_K10a40.mk
+    $(LOCAL_DIR)/lineage_K10a40.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_K10a40-user \
