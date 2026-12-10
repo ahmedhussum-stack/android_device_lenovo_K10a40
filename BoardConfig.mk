@@ -29,9 +29,9 @@ include $(LOCAL_PATH)/board/*.mk
 TARGET_SPECIFIC_HEADER_PATH := $(LOCAL_PATH)/include
 
 #######################################################################
-
 # Kernel (Prebuilt from K10a40 stock boot-sign.img)
 TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/kernel
+BOARD_PREBUILT_KERNEL_HEADERS := $(LOCAL_PATH)/kernel-headers
 TARGET_KMODULES := false
 BOARD_GLOBAL_CFLAGS += -DDISABLE_HW_ID_MATCH_CHECK
 BOARD_MKBOOTIMG_ARGS := --base 0x40000000 --pagesize 2048 --kernel_offset 0x00008000 --ramdisk_offset 0x04000000 --second_offset 0x00f00000 --tags_offset 0x0e000000 --board 1480749018
