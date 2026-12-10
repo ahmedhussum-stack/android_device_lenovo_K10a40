@@ -14,10 +14,7 @@
 # limitations under the License.
 #
 
+# lunch lineage_K10a40 finds lineage.mk directly (LINEAGE_BUILD path).
+# This mapping only matters for tools that scan AndroidProducts.mk.
 PRODUCT_MAKEFILES := \
-	$(LOCAL_DIR)/lineage_K10a40.mk
-
-COMMON_LUNCH_CHOICES := \
-	lineage_K10a40-user \
-	lineage_K10a40-userdebug \
-	lineage_K10a40-eng
+    lineage_K10a40:$(LOCAL_DIR)/lineage.mk
