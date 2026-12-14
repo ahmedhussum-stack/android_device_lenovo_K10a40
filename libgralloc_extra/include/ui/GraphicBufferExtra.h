@@ -1,49 +1,36 @@
-#ifndef MTK_GRALLOC_EXTRA_GRAPHIC_BUFFER_EXTRA_H
-#define MTK_GRALLOC_EXTRA_GRAPHIC_BUFFER_EXTRA_H
+#ifndef ANDROID_UI_GRAPHIC_BUFFER_EXTRA_H
+#define ANDROID_UI_GRAPHIC_BUFFER_EXTRA_H
 
 #include <stdint.h>
-#include <sys/types.h>
-
-#include <system/window.h>
-
-#include <utils/Singleton.h>
-#include <utils/RefBase.h>
-
-#include <hardware/gralloc_extra.h>
+#include <cutils/native_handle.h>
+#include <graphics_mtk_defs.h>
 
 namespace android {
-// ---------------------------------------------------------------------------
-class GraphicBuffer;
 
-class GraphicBufferExtra : public Singleton<GraphicBufferExtra>
-{
+class GraphicBufferExtra {
 public:
-    static inline GraphicBufferExtra& get() { return getInstance(); }
+    static GraphicBufferExtra& get();
 
-    int query(buffer_handle_t handle, GRALLOC_EXTRA_ATTRIBUTE_QUERY attribute, void *out_pointer);
-    int perform(buffer_handle_t handle, GRALLOC_EXTRA_ATTRIBUTE_PERFORM attribute, void *in_pointer);
-
-    /** Deprecated methods
-     * please use query/perform instead of using the following get/set methods.
-     */
-    int getIonFd(buffer_handle_t handle, int *idx, int *num);
-    int getBufInfo(buffer_handle_t handle, gralloc_buffer_info_t* bufInfo);
-    int getSecureBuffer(buffer_handle_t handle, int *type, int *hBuffer);
-    int setBufParameter(buffer_handle_t handle, int mask, int value);
-    int getMVA(buffer_handle_t handle, int32_t *mvaddr);
-    int setBufInfo(buffer_handle_t handle, const char * str);
-
-    ~GraphicBufferExtra();
+    int query(buffer_handle_t handle, GRALLOC_EXTRA_GET_CMD cmd, void* data);
+    int perform(buffer_handle_t handle, GRALLOC_EXTRA_SET_CMD cmd, void* data);
+    int setBufParameter(buffer_handle_t handle, GRALLOC_EXTRA_SET_CMD cmd, int value);
+    int getBufParameter(buffer_handle_t handle, GRALLOC_EXTRA_GET_CMD cmd, int* value);
 
 private:
-    friend class Singleton<GraphicBufferExtra>;
-
     GraphicBufferExtra();
+    ~GraphicBufferExtra();
 
-    extra_device_t *mExtraDev;
+    GraphicBufferExtra(const GraphicBufferExtra&);
+    GraphicBufferExtra& operator=(const GraphicBufferExtra&);
 };
 
-// ---------------------------------------------------------------------------
-}; // namespace android
+} // namespace android
 
-#endif // MTK_GRALLOC_EXTRA_GRAPHIC_BUFFER_EXTRA_H
+extern "C" {
+int gralloc_extra_query(buffer_handle_t handle, GRALLOC_EXTRA_GET_CMD cmd, void* data);
+int gralloc_extra_perform(buffer_handle_t handle, GRALLOC_EXTRA_SET_CMD cmd, void* data);
+int gralloc_extra_setBufParameter(buffer_handle_t handle, GRALLOC_EXTRA_SET_CMD cmd, int value);
+int gralloc_extra_getBufParameter(buffer_handle_t handle, GRALLOC_EXTRA_GET_CMD cmd, int* value);
+}
+
+#endif // ANDROID_UI_GRAPHIC_BUFFER_EXTRA_H
