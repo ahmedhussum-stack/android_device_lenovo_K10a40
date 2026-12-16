@@ -4,7 +4,7 @@
   <!-- cur_supl_profile and supl_profile
 
     name:
-        SLP name will be displayed on LocatioEM2 - SLP Template list
+        SLP name will be displayed on LocationEM2 - SLP Template list
 
     addr:
         SLP address
@@ -66,21 +66,21 @@
       tls="true"
   />
 
-  <!-- GOOGLE-->
+  <!-- GOOGLE -->
   <supl_profile name="GOOGLE"
       addr="supl.google.com"
       port="7275"
       tls="true"
   />
 
-  <!-- GOOGLE-->
+  <!-- GOOGLE nonTLS -->
   <supl_profile name="GOOGLE nonTLS"
       addr="supl.google.com"
       port="7276"
       tls="false"
   />
 
-  <!-- GOOGLE-->
+  <!-- GOOGLE IP -->
   <supl_profile name="GOOGLE IP"
       addr="173.194.72.192"
       port="7276"
@@ -115,21 +115,21 @@
       tls="true"
   />
 
-  <!-- Ericsson  Lab -->
+  <!-- Ericsson Lab -->
   <supl_profile name="Ericsson"
       addr="172.22.1.100"
       port="7275"
       tls="true"
   />
 
-  <!-- Ericsson  Lab FQDN -->
+  <!-- Ericsson Lab FQDN -->
   <supl_profile name="Ericsson FQDN"
       addr="mvtvltegmpc.naladmz.ericsson.ca"
       port="7275"
       tls="true"
   />
-  
-  <!-- Ericsson  Lab FQDN 2 -->
+
+  <!-- Ericsson Lab FQDN 2 -->
   <supl_profile name="Ericsson FQDN 2"
       addr="mvtv-broadcom.naladmz.ericsson.ca"
       port="7275"
@@ -143,7 +143,7 @@
       tls="true"
   />
 
-  <!-- CMCC-->
+  <!-- CMCC -->
   <supl_profile name="CMCC"
       addr="221.176.0.55"
       port="7275"
@@ -446,7 +446,7 @@
     cdma_preferred="0"
     pref_method="1"
     supl_version="1"
-    tls_version="0"
+    tls_version="2"
     sha_version="0"
     supl_log="false"
     msa_enable="true"
