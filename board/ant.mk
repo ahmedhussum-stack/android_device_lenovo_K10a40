@@ -15,5 +15,6 @@
 #
 
 # ANT (MT6735M / lineage-15.1 - no ANT+ hardware on K10a40)
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.ant.wireless.supported=false
+# Moved out of board phase to avoid readonly PRODUCT_PROPERTY_OVERRIDES error:
+# PRODUCT_PROPERTY_OVERRIDES += \
+#     ro.ant.wireless.supported=false
