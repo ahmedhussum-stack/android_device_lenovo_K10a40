@@ -15,7 +15,7 @@
 #
 
 # Inherit Android 8.1 Go Edition low-RAM configuration for 1 GB RAM
-$(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
+# $(call inherit-product, $(SRC_TARGET_DIR)/product/go_defaults.mk)
 
 # Device overlays and permissions
 DEVICE_PACKAGE_OVERLAYS += \
