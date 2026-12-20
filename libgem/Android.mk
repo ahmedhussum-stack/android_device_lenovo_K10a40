@@ -7,7 +7,7 @@
 # any reproduction, modification, use or disclosure of MediaTek Software,
 # and information contained herein, in whole or in part, shall be strictly prohibited.
 #
-# MediaTek Inc. (C) 2010. All rights reserved.
+# MediaTek Inc. (C) 2016. All rights reserved.
 #
 # BY OPENING THIS FILE, RECEIVER HEREBY UNEQUIVOCALLY ACKNOWLEDGES AND AGREES
 # THAT THE SOFTWARE/FIRMWARE AND ITS DOCUMENTATIONS ("MEDIATEK SOFTWARE")
@@ -32,14 +32,9 @@
 # have been modified by MediaTek Inc. All revisions are subject to any receiver's
 # applicable license agreements with MediaTek Inc.
 
+LOCAL_PATH := $(call my-dir)
 
-LOCAL_PATH:= $(call my-dir)
-
-
-#
 # libui_ext.so
-#
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := libui_ext
 LOCAL_MODULE_TAGS := optional
@@ -50,13 +45,12 @@ LOCAL_SRC_FILES := \
 	lib/SWWatchDog.cpp
 
 LOCAL_C_INCLUDES := \
-	device/lenovo/p1m/libgem/inc \
+	$(LOCAL_PATH)/inc \
 	frameworks/native/libs/nativewindow/include \
 	frameworks/native/libs/nativebase/include \
 	frameworks/native/libs/arect/include \
 	external/libpng \
 	external/zlib \
-	external/skia/src/images \
 	external/skia/include/core \
 	external/skia/include/config
 
@@ -77,15 +71,9 @@ ifeq (, $(findstring MTK_AOSP_ENHANCEMENT, $(MTK_GLOBAL_CFLAGS)))
 		lib/RefBaseDump.cpp
 endif
 
-
 include $(BUILD_SHARED_LIBRARY)
 
-
-
-#
 # libgui_ext.so
-#
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := libgui_ext
 LOCAL_MODULE_TAGS := optional
@@ -99,7 +87,7 @@ LOCAL_SRC_FILES := \
 	lib/GuiExtImpl.cpp
 
 LOCAL_C_INCLUDES := \
-	device/lenovo/p1m/libgem/inc
+	$(LOCAL_PATH)/inc
 
 LOCAL_SHARED_LIBRARIES := \
 	libutils \
@@ -117,5 +105,3 @@ LOCAL_SHARED_LIBRARIES := \
 	libui_ext
 
 include $(BUILD_SHARED_LIBRARY)
-
-include $(call all-makefiles-under,$(LOCAL_PATH))
