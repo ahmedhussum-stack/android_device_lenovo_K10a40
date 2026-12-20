@@ -9,7 +9,7 @@
 #
 # MediaTek Inc. (C) 2010. All rights reserved.
 #
-# BY OPENING THIS FILE, RECEIVER HEREBY UNEQUIVOCALLY ACKNOWIVEDS AND AGREES
+# BY OPENING THIS FILE, RECEIVER HEREBY UNEQUIVOCALLY ACKNOWLEDGES AND AGREES
 # THAT THE SOFTWARE/FIRMWARE AND ITS DOCUMENTATIONS ("MEDIATEK SOFTWARE")
 # RECEIVED FROM MEDIATEK AND/OR ITS REPRESENTATIVES ARE PROVIDED TO RECEIVER ON
 # AN "AS-IS" BASIS ONLY. MEDIATEK EXPRESSLY DISCLAIMS ANY AND ALL WARRANTIES,
@@ -32,11 +32,10 @@
 # have been modified by MediaTek Inc. All revisions are subject to any receiver's
 # applicable license agreements with MediaTek Inc.
 
-LOCAL_PATH := $(call my-dir)
 
-#
+LOCAL_PATH:= $(call my-dir)
+
 # libui_ext.so
-#
 include $(CLEAR_VARS)
 LOCAL_MODULE := libui_ext
 LOCAL_MODULE_TAGS := optional
@@ -53,7 +52,6 @@ LOCAL_C_INCLUDES := \
 	frameworks/native/libs/arect/include \
 	external/libpng \
 	external/zlib \
-	external/skia/src/images \
 	external/skia/include/core \
 	external/skia/include/config
 
@@ -76,9 +74,7 @@ endif
 
 include $(BUILD_SHARED_LIBRARY)
 
-#
 # libgui_ext.so
-#
 include $(CLEAR_VARS)
 LOCAL_MODULE := libgui_ext
 LOCAL_MODULE_TAGS := optional
@@ -110,3 +106,4 @@ LOCAL_SHARED_LIBRARIES := \
 	libui_ext
 
 include $(BUILD_SHARED_LIBRARY)
+
