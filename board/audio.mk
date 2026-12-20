@@ -15,7 +15,7 @@
 #
 
 # Audio (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.audio@2.0-impl \
     android.hardware.audio@2.0-service \
     android.hardware.audio.effect@2.0-impl \
@@ -27,12 +27,12 @@ PRODUCT_PACKAGES += \
     tinymix
 
 # Audio policy & effect configuration files
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
 
 # Audio system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.media_vol_steps=15 \
     ro.config.vc_call_vol_steps=7 \
     audio.offload.disable=true
