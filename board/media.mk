@@ -15,7 +15,7 @@
 #
 
 # Media & Codecs (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.media.omx@1.0-impl \
     libstagefright_soft_aacdec \
     libstagefright_soft_aacenc \
@@ -31,12 +31,12 @@ PRODUCT_PACKAGES += \
     libstagefright_soft_vpxenc
 
 # Media codec & profile configuration files
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_le.xml
 
 # Media system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     media.stagefright.enable-player=true \
     media.stagefright.enable-aac=true \
     media.stagefright.enable-qcp=true \
