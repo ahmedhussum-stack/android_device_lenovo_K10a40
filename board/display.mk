@@ -15,7 +15,7 @@
 #
 
 # Display & Graphics (MT6735M / Mali-T720 / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-impl \
@@ -28,7 +28,7 @@ PRODUCT_PACKAGES += \
     memtrack.default
 
 # Display & SurfaceFlinger system properties (720x1280 / 320 dpi)
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=320 \
     debug.sf.latch_unsignaled=1 \
     debug.hwui.use_buffer_age=false \
