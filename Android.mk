@@ -1,9 +1,13 @@
 LOCAL_PATH := $(call my-dir)
 
-ifeq ($(TARGET_DEVICE),K10a40)
 include $(CLEAR_VARS)
-LOCAL_MODULE := k10a40_root_mk_guard
+LOCAL_MODULE := INSTALLED_KERNEL_HEADERS
 LOCAL_MODULE_CLASS := ETC
-LOCAL_MODULE_TAGS := optional
+LOCAL_MODULE_PATH := $(PRODUCT_OUT)/obj/KERNEL_OBJ/usr
 include $(BUILD_PHONY_PACKAGE)
-endif
+
+.PHONY: INSTALLED_KERNEL_HEADERS
+INSTALLED_KERNEL_HEADERS:
+	@mkdir -p $(PRODUCT_OUT)/obj/KERNEL_OBJ/usr/include
+	@cp -rf $(LOCAL_PATH)/linux/* $(PRODUCT_OUT)/obj/KERNEL_OBJ/usr/include/ 2>/dev/null || true
+
