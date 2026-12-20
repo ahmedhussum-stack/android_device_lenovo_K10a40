@@ -106,3 +106,11 @@ BOARD_SEPOLICY_DIRS := $(LOCAL_PATH)/sepolicy
 
 # Block based ota
 BLOCK_BASED_OTA := false
+
+# Recovery configuration
+BOARD_HAS_RECOVERY_AS_BOOT := false
+BOARD_USES_RECOVERY_AS_BOOT := false
+TARGET_NO_RECOVERY := false
+BOARD_RECOVERY_IMAGE_NAME := recovery.img
+TARGET_RECOVERY_FSTAB := $(LOCAL_PATH)/rootdir/fstab.mt6735
+
