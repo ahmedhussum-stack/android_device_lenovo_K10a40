@@ -15,7 +15,7 @@
 #
 
 # Recovery (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     recovery \
     adbd \
     healthd \
@@ -26,6 +26,6 @@ PRODUCT_PACKAGES += \
     e2fsck
 
 # Recovery & fstab properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.recovery.ui.margin_height=0 \
     ro.recovery.ui.margin_width=0
