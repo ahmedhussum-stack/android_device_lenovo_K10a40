@@ -15,7 +15,7 @@
 #
 
 # Power HAL & Battery / Thermal Management (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.power@1.0-impl \
     android.hardware.power@1.0-service \
     android.hardware.thermal@1.0-impl \
@@ -23,6 +23,6 @@ PRODUCT_PACKAGES += \
     power.default
 
 # Power & Doze system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.power.use_twilight=true \
     power.saving.mode=1
