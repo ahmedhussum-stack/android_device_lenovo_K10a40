@@ -15,17 +15,17 @@
 #
 
 # Sensors HAL & Feature Permissions (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-impl \
     android.hardware.sensors@1.0-service \
     sensors.default
 
 # Sensor feature permission files
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 # Sensors system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.sensor.fusion=false \
     sys.sensors.enable=1
