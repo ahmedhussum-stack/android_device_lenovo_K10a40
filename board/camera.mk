@@ -15,7 +15,7 @@
 #
 
 # Camera (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl \
     android.hardware.camera.provider@2.4-service \
     camera.device@1.0-impl \
@@ -23,6 +23,6 @@ PRODUCT_PACKAGES += \
     Snap
 
 # Camera system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     camera.hal1.packagelist=com.android.camera2,com.android.camera \
     media.stagefright.thumbnail.prefer_hw_decoding=true
