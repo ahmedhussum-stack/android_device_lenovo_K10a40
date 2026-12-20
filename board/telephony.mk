@@ -15,13 +15,13 @@
 #
 
 # Telephony & RIL (MT6735M / Dual SIM / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.radio@1.0 \
     android.hardware.radio.deprecated@1.0 \
     rild
 
 # Telephony & Dual-SIM system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.telephony.default_network=9,9 \
     persist.radio.multisim.config=dsds \
     ro.telephony.sim.count=2 \
