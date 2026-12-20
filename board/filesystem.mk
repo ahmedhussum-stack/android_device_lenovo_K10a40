@@ -15,7 +15,7 @@
 #
 
 # Filesystem & Storage (MT6735M / ext4 & f2fs / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     mkfs.f2fs \
     fsck.f2fs \
     e2fsck \
@@ -25,6 +25,6 @@ PRODUCT_PACKAGES += \
     vold
 
 # Storage & Adoptable / SD card system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.sys.sdcardfs=true \
     persist.sys.sdcardfs=force_on
