@@ -15,17 +15,17 @@
 #
 
 # Bluetooth (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-impl \
     android.hardware.bluetooth@1.0-service \
     bluetooth.default \
     libbt-vendor
 
 # Bluetooth configuration files
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bluetooth/vnd_k10a40.txt:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth/vnd_k10a40.txt
 
 # Bluetooth system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     bluetooth.hardware.egl=false \
     ro.bluetooth.request_ag_ld_params=false
