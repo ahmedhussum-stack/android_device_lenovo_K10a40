@@ -18,5 +18,5 @@
 TARGET_SCREEN_HEIGHT ?= 1280
 TARGET_SCREEN_WIDTH ?= 720
 
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootanimation/bootanimation.zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
