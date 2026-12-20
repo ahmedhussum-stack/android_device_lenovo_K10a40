@@ -15,16 +15,16 @@
 #
 
 # GPS & Location (MT6735M / lineage-15.1)
-PRODUCT_PACKAGES += \
+# PRODUCT_PACKAGES += \
     android.hardware.gnss@1.0-impl \
     android.hardware.gnss@1.0-service \
     gps.default
 
 # GPS configuration files
-PRODUCT_COPY_FILES += \
+# PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/gps/gps.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps.conf
 
 # GPS system properties
-PRODUCT_PROPERTY_OVERRIDES += \
+# PRODUCT_PROPERTY_OVERRIDES += \
     ro.gps.agps_provider=1 \
     persist.sys.gps.lpp=1
