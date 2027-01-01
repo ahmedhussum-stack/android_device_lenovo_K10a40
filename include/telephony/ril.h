@@ -23,10 +23,6 @@
 #include <telephony/ril_nv_items.h>
 #include <telephony/ril_msim.h>
 
-#ifdef MTK_RIL
-#include <telephony/mtk_ril.h>
-#endif
-
 #ifndef FEATURE_UNIT_TEST
 #include <sys/time.h>
 #endif /* !FEATURE_UNIT_TEST */
@@ -47,65 +43,33 @@ extern "C" {
 #endif
 #endif
 
-/*
- * RIL version.
- * Value of RIL_VERSION should not be changed in future. Here onwards,
- * when a new change is supposed to be introduced which could involve new
- * schemes added like Wakelocks, data structures added/updated, etc, we would
- * just document RIL version associated with that change below. When OEM updates its
- * RIL with those changes, they would return that new RIL version during RIL_REGISTER.
- * We should make use of the returned version by vendor to identify appropriate scheme
- * or data structure version to use.
- *
- * Documentation of RIL version and associated changes
- * RIL_VERSION = 12 : This version corresponds to updated data structures namely
- *		    RIL_Data_Call_Response_v11, RIL_SIM_IO_v6, RIL_CardStatus_v6,
- *		    RIL_SimRefreshResponse_v7, RIL_CDMA_CallWaiting_v6,
- *		    RIL_LTE_SignalStrength_v8, RIL_SignalStrength_v10, RIL_CellIdentityGsm_v12
- *		    RIL_CellIdentityWcdma_v12, RIL_CellIdentityLte_v12,RIL_CellInfoGsm_v12,
- *		    RIL_CellInfoWcdma_v12, RIL_CellInfoLte_v12, RIL_CellInfo_v12.
- *
- * RIL_VERSION = 13 : This version includes new wakelock semantics and as the first
- *		    strongly versioned version it enforces structure use.
- *
- * RIL_VERSION = 14 : New data structures are added, namely RIL_CarrierMatchType,
- *		    RIL_Carrier, RIL_CarrierRestrictions and RIL_PCO_Data.
- *		    New commands added: RIL_REQUEST_SET_CARRIER_RESTRICTIONS,
- *		    RIL_REQUEST_GET_CARRIER_RESTRICTIONS and RIL_UNSOL_PCO_DATA.
- *
- * RIL_VERSION = 15 : New commands added:
- *		    RIL_UNSOL_MODEM_RESTART,
- *		    RIL_REQUEST_SEND_DEVICE_STATE,
- *		    RIL_REQUEST_SET_UNSOLICITED_RESPONSE_FILTER,
- *		    RIL_REQUEST_SET_SIM_CARD_POWER,
- *		    RIL_REQUEST_SET_CARRIER_INFO_IMSI_ENCRYPTION,
- *		    RIL_UNSOL_CARRIER_INFO_IMSI_ENCRYPTION
- *		    The new parameters for RIL_REQUEST_SETUP_DATA_CALL,
- *		    Updated data structures: RIL_DataProfileInfo_v15, RIL_InitialAttachApn_v15
- *		    New data structure RIL_DataRegistrationStateResponse,
- *		    RIL_VoiceRegistrationStateResponse same is
- *		    used in RIL_REQUEST_DATA_REGISTRATION_STATE and
- *		    RIL_REQUEST_VOICE_REGISTRATION_STATE respectively.
- *		    New data structure RIL_OpenChannelParams.
- *		    RIL_REQUEST_START_NETWORK_SCAN
- *		    RIL_REQUEST_STOP_NETWORK_SCAN
- *		    RIL_UNSOL_NETWORK_SCAN_RESULT
- */
 #ifndef RIL_VERSION
 #define RIL_VERSION 15
 #endif
 #define LAST_IMPRECISE_RIL_VERSION 12
 #define RIL_VERSION_MIN 6
 
+#ifndef CDMA_ALPHA_INFO_BUFFER_LENGTH
 #define CDMA_ALPHA_INFO_BUFFER_LENGTH 64
+#endif
+#ifndef CDMA_NUMBER_INFO_BUFFER_LENGTH
 #define CDMA_NUMBER_INFO_BUFFER_LENGTH 81
+#endif
 
+#ifndef MAX_RILDS
 #define MAX_RILDS 3
+#endif
 #define MAX_SERVICE_NAME_LENGTH 6
+#ifndef MAX_CLIENT_ID_LENGTH
 #define MAX_CLIENT_ID_LENGTH 2
+#endif
 #define MAX_DEBUG_SOCKET_NAME_LENGTH 20
-#define MAX_QEMU_PIPE_NAME_LENGTH  11
+#ifndef MAX_QEMU_PIPE_NAME_LENGTH
+#define MAX_QEMU_PIPE_NAME_LENGTH 11
+#endif
+#ifndef MAX_UUID_LENGTH
 #define MAX_UUID_LENGTH 64
+#endif
 #define MAX_BANDS 8
 #define MAX_CHANNELS 32
 #define MAX_RADIO_ACCESS_NETWORKS 8
@@ -213,7 +177,6 @@ typedef enum {
     RIL_E_OEM_ERROR_23 = 523,
     RIL_E_OEM_ERROR_24 = 524,
     RIL_E_OEM_ERROR_25 = 525,
-    /* MTK extensions */
     RIL_E_DIAL_STRING_TOO_LONG = 1001,
     RIL_E_TEXT_STRING_TOO_LONG = 1002,
     RIL_E_SIM_MEM_FULL = 1003,
@@ -472,6 +435,9 @@ typedef struct {
     char *apn;
     char *address;
 } RIL_Data_Call_Response_v4;
+
+/* Ensure MTK dedicated data-call structs are declared before v6/v9/v11 */
+#include <telephony/mtk_ril.h>
 
 typedef struct {
     int status;
